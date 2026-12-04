@@ -22,7 +22,17 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="./src/style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "lucide": "https://esm.sh/lucide@1.87.0",
+          "chart.js/auto": "https://esm.sh/chart.js@4.6.2/auto",
+          "three": "https://esm.sh/three@0.187.0",
+          "three/addons/": "https://esm.sh/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
   </head>
   <body>
     <!-- Landing View -->
@@ -251,6 +261,6 @@
     </div>
 
     <div id="toast" role="status" aria-live="polite"></div>
-    <script type="module" src="/src/app.js"></script>
+    <script type="module" src="./src/app.js"></script>
   </body>
 </html>

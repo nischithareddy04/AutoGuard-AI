@@ -22,6 +22,7 @@ import {
 } from 'lucide';
 import { mountHero3D } from './three-hero.js';
 import { destroyCharts, renderAnalyticsCharts } from './charts.js';
+import { staticApiFallback } from './static-store.js';
 
 const ICONS = {
   ShieldCheck,
@@ -116,13 +117,26 @@ const state = {
 };
 
 async function api(url, options = {}) {
-  const res = await fetch(url, options);
-  const contentType = res.headers.get('content-type') || '';
-  const data = contentType.includes('application/json') ? await res.json() : null;
-  if (!res.ok) {
-    throw new Error(data?.error || `Request failed (${res.status})`);
+  try {
+    const res = await fetch(url, options);
+    const contentType = res.headers.get('content-type') || '';
+    const data = contentType.includes('application/json') ? await res.json() : null;
+    if (!res.ok) {
+      if ((res.status === 404 || res.status === 405) && !contentType.includes('application/json')) {
+        return await staticApiFallback(url, options);
+      }
+      throw new Error(data?.error || `Request failed (${res.status})`);
+    }
+    if (!contentType.includes('application/json')) {
+      return await staticApiFallback(url, options);
+    }
+    return data;
+  } catch (err) {
+    if (err instanceof TypeError) {
+      return await staticApiFallback(url, options);
+    }
+    throw err;
   }
-  return data;
 }
 
 function toast(msg) {
